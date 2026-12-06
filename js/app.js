@@ -9,10 +9,11 @@ import * as manage from './views/manage.js';
 import * as ticket from './views/ticket.js';
 import * as calculator from './views/calculator.js';
 import * as admin from './views/admin.js';
+import * as map from './views/map.js';
 import * as welcome from './views/welcome.js';
 import * as auth from './views/auth.js';
 
-const views = { home, results, book, manage, ticket, calculator, admin, welcome };
+const views = { home, results, book, manage, ticket, calculator, admin, map, welcome };
 const app = document.getElementById('app');
 
 function parse() {

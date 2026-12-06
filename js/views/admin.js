@@ -208,6 +208,8 @@ function airportsTab(el) {
           <label>Ciudad<input name="city" value="${esc(a.city)}" required autocomplete="off"></label>
           <label>País${countrySelect('cc', a.cc)}</label>
           <label>Nombre del aeropuerto<input name="name" value="${esc(a.name)}" autocomplete="off"></label>
+          <label>Latitud (para el mapa)<input name="lat" type="number" step="any" min="-90" max="90" value="${a.lat ?? ''}" placeholder="automática"></label>
+          <label>Longitud (para el mapa)<input name="lng" type="number" step="any" min="-180" max="180" value="${a.lng ?? ''}" placeholder="automática"></label>
           <span class="nowrap"><button class="btn btn-primary btn-sm">Guardar ${c}</button> <button type="button" class="btn btn-link btn-sm" data-cancel="1">Cancelar</button></span></form></td></tr>`;
       }
       return `<tr><td><strong>${c}</strong></td><td>${esc(a.city)}</td><td class="hide-sm">${esc(countryName(a.cc) || '—')}</td><td class="hide-sm muted">${esc(a.name || '—')}</td>
@@ -225,7 +227,11 @@ function airportsTab(el) {
     const city = f.city.value.trim();
     if (!city || !f.cc.value) { toast('Indica ciudad y país'); return; }
     s.customAirports ||= {};
-    s.customAirports[c] = { iata: c, city, cc: f.cc.value, name: f.name.value.trim() };
+    const rec = { iata: c, city, cc: f.cc.value, name: f.name.value.trim() };
+    const lat = parseFloat(f.lat.value);
+    const lng = parseFloat(f.lng.value);
+    if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) { rec.lat = lat; rec.lng = lng; }
+    s.customAirports[c] = rec;
     store.save(); editingApt = ''; toast(`${c} actualizado`); airportsTab(el);
   });
 }

@@ -14,6 +14,7 @@ function ticketHtml(b, seg, pi) {
   <article class="ticket" style="--tk:${esc(a.color)}">
     <div class="tk-main">
       <header class="tk-head"><span class="tk-brand"><span class="logo-mark">${esc(a.code)}</span> ${esc(a.name)}</span><span class="tk-title">TARJETA DE EMBARQUE · BOARDING PASS</span></header>
+      ${seg.conn ? `<div class="tk-conn">Conexión · tramo ${seg.conn.part} de ${seg.conn.of} · ${seg.conn.from} → ${seg.conn.to} vía ${seg.conn.via}</div>` : ''}
       <div class="tk-route">
         <div><span class="tk-iata">${seg.origin}</span><span class="tk-city">${flagImg(o.cc, 'flag sm')} ${esc(o.city)}</span></div>
         <div class="tk-plane" aria-hidden="true">✈</div>

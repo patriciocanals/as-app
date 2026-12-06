@@ -5,7 +5,7 @@ import { getFlow, setFlow, clearFlow } from '../flow.js';
 import { go } from '../nav.js';
 
 function segmentsOf(flow) {
-  return [flow.out, flow.back].filter(Boolean);
+  return [flow.out, flow.outVia, flow.back, flow.backVia].filter(Boolean);
 }
 
 function seatGrid(seg, taken, chosen, activePax) {
@@ -65,6 +65,7 @@ export function render(root) {
           const taken = takenSeats(state, seg.key);
           return `<div class="card seg" data-seg="${si}">
             <h2>${seg.origin} → ${seg.dest} <small>${esc(seg.number)} · ${fmtDate(seg.date, 'short')} · ${cabinName(seg.cls)}</small></h2>
+            ${seg.conn ? `<p class="conn-note">Tramo ${seg.conn.part} de ${seg.conn.of} del viaje ${seg.conn.from} → ${seg.conn.to} (escala en ${seg.conn.via}). Cada tramo tiene su propio ticket.</p>` : ''}
             <p class="muted small">Elige un pasajero y pulsa su asiento. Si lo dejas vacío se asigna automáticamente.</p>
             <div class="chips">${flow.passengers.map((p, i) => `<button type="button" class="chip ${flow.active[si] === i ? 'on' : ''}" data-chip="${si}:${i}">${i + 1} · ${esc(p.first || 'Pasajero')} ${flow.seats[si][i] ? `<b>${flow.seats[si][i]}</b>` : ''}</button>`).join('')}</div>
             <div class="legend"><span><i class="seat"></i> Libre</span><span><i class="seat sel"></i> Elegido</span><span><i class="seat taken"></i> Ocupado</span></div>
@@ -110,7 +111,7 @@ export function render(root) {
     }));
   });
 
-  $('#back', root).onclick = () => { delete flow.out; delete flow.back; setFlow(flow); go('/results'); };
+  $('#back', root).onclick = () => { delete flow.out; delete flow.outVia; delete flow.back; delete flow.backVia; setFlow(flow); go('/results'); };
 
   $('#confirm', root).onclick = () => {
     const err = $('#err', root);

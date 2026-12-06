@@ -254,3 +254,86 @@ table.rt th, table.rt td { padding: 7px 8px; vertical-align: middle; } table.rt 
 .hubgrp .more-wrap { text-align: center; margin: 8px 0 2px; }
 .aptedit { align-items: end; } .retno b { color: var(--muted); }
 .dest-info p.dest-from { margin: 0 0 10px; font-weight: 600; }
+
+/* ---------- Escalas: resultados, reserva y tickets ---------- */
+.f-group { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin: 18px 0 8px; }
+.legs { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; font-size: .88rem; }
+.legs li { padding-left: 14px; border-left: 3px solid var(--line); }
+.legs li.layover { border-left-style: dotted; border-color: var(--warn); color: var(--warn); font-weight: 600; }
+.flight.conn .f-line span:last-child { color: var(--warn); font-weight: 700; }
+.conn-note { background: color-mix(in srgb, var(--warn) 10%, var(--surface)); border-left: 4px solid var(--warn); padding: 6px 10px; border-radius: 6px; font-size: .85rem; margin: 4px 0 8px; }
+.tk-conn { background: color-mix(in srgb, var(--tk) 10%, #fff); color: var(--tk); font-weight: 700; font-size: .75rem; letter-spacing: .5px; padding: 5px 24px; }
+.tag.stop { background: var(--warn); }
+
+/* ---------- Mapa de destinos ---------- */
+.explore { display: grid; grid-template-columns: minmax(340px, 430px) 1fr; height: calc(100dvh - 130px); min-height: 520px; max-width: 1600px; margin: 0 auto; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ex-panel { overflow-y: auto; padding: 14px 16px 24px; border-right: 1px solid var(--line); min-width: 0; }
+.ex-title { font-size: 1.3rem; margin: 0 0 10px; }
+.ex-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.ex-map { position: relative; min-height: 320px; min-width: 0; }
+#gmap { position: absolute; inset: 0; background: var(--bg); }
+.explore.nomap { grid-template-columns: 1fr; } .explore.nomap .ex-map { display: none; }
+.ex-count { margin: 4px 2px 8px; }
+.ex-list { display: grid; gap: 6px; }
+.ex-item { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; min-height: 52px; }
+.ex-item:hover, .ex-item.on { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
+.ex-main { display: grid; min-width: 0; } .ex-main small { color: var(--muted); } .ex-main small.stop-txt { color: var(--warn); font-weight: 600; }
+.ex-main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-price { font-weight: 800; color: var(--primary); text-align: right; display: grid; white-space: nowrap; }
+.ex-photo { height: 140px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), #061f4d) center / cover no-repeat; margin: 8px 0 10px; opacity: .95; }
+.ex-dest { margin: 0 0 2px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ex-rt { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin: 8px 0 12px; } .ex-rt label.chk { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); font-size: .95rem; }
+.ex-trip { padding: 12px 14px; margin-bottom: 10px; }
+.ex-times { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; } .ex-times .big { font-size: 1.35rem; font-weight: 800; }
+.ex-sub { margin: 4px 0 8px; font-size: .88rem; }
+.ex-buy { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .ex-buy strong { font-size: 1.15rem; color: var(--primary); }
+.pinwrap { background: none; border: 0; }
+.pin { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 700 12px/1 system-ui, sans-serif; padding: 6px 10px; border-radius: 99px; background: #fff; color: #14213d; border: 1.5px solid #14213d55; box-shadow: 0 1px 5px rgba(0,0,0,.3); cursor: pointer; }
+.pin.direct { border-color: var(--primary); } .pin.stop { color: #5d6b82; border-style: dashed; } .pin.full { opacity: .55; } .pin.dim { opacity: .35; }
+.pin.sel { background: var(--primary); color: #fff; border-color: var(--primary); z-index: 5; }
+.pin.origin { background: var(--primary); color: #fff; border-color: #fff; cursor: default; }
+.pin.via { background: #fff7e6; color: #92400e; border: 1.5px solid #d97706; cursor: default; font-size: 11px; padding: 4px 8px; }
+@media (max-width: 860px) {
+  .explore { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .ex-map { order: -1; height: 46dvh; min-height: 280px; flex: none; }
+  .ex-panel { overflow: visible; border: 0; padding: 12px; }
+  .explore.nomap .ex-map { display: none; }
+}
+
+/* ---------- Móvil: sin desbordes de pantalla ---------- */
+[hidden] { display: none !important; } /* sin esto, .banner y label (que fijan display) ignoran el atributo hidden */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; }
+img, svg, video { max-width: 100%; }
+/* los hijos de rejillas/flex pueden encogerse (si no, un campo ancho empuja toda la página) */
+.grid-search > *, .calc-grid > *, .row > *, .layout-2 > *, .flight > *, .pax-row > *, .rt-toolbar > *, .tk-grid > *, .ex-controls > *, .f-times > * { min-width: 0; }
+input[type=date], input[type=time], input[type=number] { min-width: 0; max-width: 100%; }
+input[type=date] { -webkit-appearance: none; appearance: none; min-height: 40px; }
+.logo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; } .brand { min-width: 0; }
+.dest-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.fleet-grid { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+@media (max-width: 720px) {
+  .brand { flex: 1 1 0; } .logo-name { max-width: none; }
+  .bar { padding: 8px 12px; row-gap: 8px; }
+  /* 16 px en los campos: iOS no hace zoom al enfocarlos (ese zoom deja la página "desbordada") */
+  input, select, textarea { font-size: 16px; }
+  .section { padding: 18px 12px; }
+  .card { padding: 14px; }
+  .site-footer { padding: 24px 12px; }
+  .seat { width: 28px; height: 28px; }
+}
+@media (max-width: 480px) {
+  .grid-search { grid-template-columns: 1fr; }
+  .search { width: calc(100% - 24px); }
+  .pax-row { grid-template-columns: 28px 1fr; } .pax-row > label:last-child { grid-column: 2; }
+  .f-times { gap: 10px; } .f-times .big { font-size: 1.4rem; }
+  .fares { grid-template-columns: repeat(2, 1fr); } .fare { border-bottom: 1px solid var(--line); }
+  .fare:nth-child(2n) { border-right: 0; } .fare:nth-last-child(-n+2) { border-bottom: 0; }
+  .calc-grid, .calc-grid.four { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ex-controls { grid-template-columns: 1fr 1fr; }
+  .datebar .btn { flex: 1 1 40%; padding-inline: 8px; } .datebar strong { flex: 1 1 100%; order: -1; text-align: center; }
+  .actions .btn { flex: 1 1 100%; }
+  .tk-route { padding-inline: 12px; } .tk-grid { padding-inline: 14px; } .tk-head, .tk-foot { padding-inline: 14px; } .tk-conn { padding-inline: 14px; }
+  .hubhead { padding: 2px 4px; } .hubtoggle { min-width: 0; } .feat { padding: 0 10px 6px; }
+}
