@@ -11,6 +11,23 @@ import { go } from '../nav.js';
 import { hubOf } from './home.js';
 
 const LEAFLET = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/';
+// Fondo del mapa. CARTO exige desde 2026 una clave API gratuita (https://carto.com/basemaps/apikey): sin ella los tiles
+// salen con la marca "API KEY REQUIRED". Si pegas aquí tu clave se usa CARTO (aspecto claro y limpio, con modo oscuro);
+// si la dejas vacía se usa OpenStreetMap estándar, que no necesita clave (uso ligero, con atribución).
+const CARTO_KEY = '';
+
+function tiles(L) {
+  if (CARTO_KEY) {
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    return L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_KEY)}`, {
+      subdomains: 'abcd', maxZoom: 10, attribution: '© OpenStreetMap contributors · © CARTO',
+    });
+  }
+  return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 10, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+  });
+}
+
 let leafletLoading = null;
 let activeMap = null;
 
@@ -224,12 +241,9 @@ export function render(root) {
     if (!root.isConnected) return;
     L = leaflet;
     coordsReady = true;
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     map = L.map($('#gmap', root), { worldCopyJump: true, minZoom: 1, zoomSnap: 0.5, zoomControl: true });
     activeMap = map;
-    L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`, {
-      subdomains: 'abcd', maxZoom: 10, attribution: '© OpenStreetMap · © CARTO',
-    }).addTo(map);
+    tiles(L).addTo(map);
     layer = L.layerGroup().addTo(map);
     map.setView([30, 0], 2);
     for (const ev of ['pointerdown', 'wheel']) $('#gmap', root).addEventListener(ev, () => { touched = true; }, { passive: true });
